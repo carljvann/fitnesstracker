@@ -11,6 +11,12 @@ export default function ActivityForm({ syncActivities }) {
   const tryCreateActivity = async (formData) => {
     setError(null);
 
+    // adding logic to check if a user is logged in
+    if (!token) {
+      setError("You must be logged in to create an activity.");
+      return;
+    }
+
     const name = formData.get("name");
     const description = formData.get("description");
 

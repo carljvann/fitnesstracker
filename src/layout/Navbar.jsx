@@ -7,7 +7,7 @@ export default function Navbar() {
   const { setPage } = usePage();
   return (
     <header>
-      <p>Fitness Trackr</p>
+      <h1>Fitness Trackr</h1>
       <nav>
         <a onClick={() => setPage("activities")}>Activities</a>
         {token ? (

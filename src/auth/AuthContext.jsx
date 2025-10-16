@@ -21,6 +21,12 @@ export function AuthProvider({ children }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(credentials),
     });
+
+    console.log("Response status:", response.status); // Log the status code
+    console.log("Response ok:", response.ok); // Log whether the response was ok
+
+    const text = await response.text();
+    console.log("Response text:", text); // Log the raw response text
     const result = await response.json();
     if (!response.ok) {
       throw Error(result.message);

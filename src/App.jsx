@@ -1,5 +1,4 @@
 import { usePage } from "./layout/PageContext";
-
 import Register from "./auth/Register";
 import Login from "./auth/Login";
 import ActivitiesPage from "./activities/ActivitiesPage";

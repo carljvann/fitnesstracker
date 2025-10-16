@@ -5,6 +5,7 @@ export async function getActivities() {
   try {
     const response = await fetch(API + "/activities");
     const result = await response.json();
+    console.log("API Response:", result);
     return result;
   } catch (e) {
     console.error(e);
@@ -34,4 +35,26 @@ export async function createActivity(token, activity) {
     const result = await response.json();
     throw Error(result.message);
   }
+}
+
+export async function deleteActivity(activityId, token) {
+  if (!token) {
+    throw Error("You must be signed in to delete an activity.");
+  }
+
+  const response = await fetch(API + "/activities/" + activityId, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw Error(result.message);
+  }
+
+  return result;
 }

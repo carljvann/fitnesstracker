@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import { getActivities } from "../api/activities";
-
 import ActivityList from "./ActivityList";
 import ActivityForm from "./ActivityForm";
 
@@ -19,7 +18,7 @@ export default function ActivitiesPage() {
   return (
     <>
       <h1>Activities</h1>
-      <ActivityList activities={activities} />
+      <ActivityList activities={activities} syncActivities={syncActivities} />
       <ActivityForm syncActivities={syncActivities} />
     </>
   );
